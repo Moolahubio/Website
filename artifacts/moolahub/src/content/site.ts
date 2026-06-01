@@ -200,7 +200,7 @@ export const waitlist = {
   button: "Join waitlist",
   success: "You're on the waitlist. We'll be in touch soon.",
   error: "Please enter a valid email address.",
-  privacy: "No spam. Unsubscribe anytime.",
+  privacy: "No spam — just a heads-up when early access is ready.",
 }
 
 export const footer = {
