@@ -191,14 +191,14 @@ export const cta = {
   secondary: "Explore the product",
 }
 
-export const newsletter = {
-  eyebrow: "Newsletter",
-  title: "Stay ahead on community savings.",
+export const waitlist = {
+  eyebrow: "Waitlist",
+  title: "Be first to save with MoolaHub.",
   description:
-    "Get product updates, savings tips, and stories from MoolaHub — delivered to your inbox.",
+    "Join the waitlist for early access to community savings — plus product updates and savings tips along the way.",
   placeholder: "you@example.com",
-  button: "Subscribe",
-  success: "You're on the list. We'll be in touch soon.",
+  button: "Join waitlist",
+  success: "You're on the waitlist. We'll be in touch soon.",
   error: "Please enter a valid email address.",
   privacy: "No spam. Unsubscribe anytime.",
 }

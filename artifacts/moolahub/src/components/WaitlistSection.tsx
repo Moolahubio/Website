@@ -1,12 +1,14 @@
 import { useState, type FormEvent } from "react"
-import { newsletter } from "../content/site"
+import { useJoinWaitlist } from "@workspace/api-client-react"
+import { waitlist } from "../content/site"
 import { Button } from "./ui/Button"
 import { Reveal } from "./ui/Reveal"
 import { SectionLabel } from "./ui/SectionLabel"
 
-export function NewsletterSection() {
+export function WaitlistSection() {
   const [email, setEmail] = useState("")
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
+  const joinWaitlist = useJoinWaitlist()
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -17,22 +19,32 @@ export function NewsletterSection() {
       return
     }
 
-    setStatus("success")
-    setEmail("")
+    joinWaitlist.mutate(
+      { data: { email: trimmed } },
+      {
+        onSuccess: () => {
+          setStatus("success")
+          setEmail("")
+        },
+        onError: () => {
+          setStatus("error")
+        },
+      },
+    )
   }
 
   return (
-    <section id="newsletter" className="section-pad border-t border-line bg-paper-warm/45">
+    <section id="waitlist" className="section-pad border-t border-line bg-paper-warm/45">
       <div className="container-x">
         <Reveal>
           <div className="grid gap-10 lg:grid-cols-[1fr_1.1fr] lg:items-center lg:gap-16">
             <div>
-              <SectionLabel>{newsletter.eyebrow}</SectionLabel>
+              <SectionLabel>{waitlist.eyebrow}</SectionLabel>
               <h2 className="font-serif text-[clamp(1.75rem,4vw,2.5rem)] leading-[1.1] font-semibold tracking-[-0.025em] text-ink">
-                {newsletter.title}
+                {waitlist.title}
               </h2>
               <p className="mt-4 max-w-[42ch] text-[1.0625rem] leading-relaxed text-ink-muted">
-                {newsletter.description}
+                {waitlist.description}
               </p>
             </div>
 
@@ -42,21 +54,21 @@ export function NewsletterSection() {
                   className="rounded-2xl border border-line bg-paper px-6 py-5 text-[1rem] leading-relaxed text-ink"
                   role="status"
                 >
-                  {newsletter.success}
+                  {waitlist.success}
                 </p>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3" noValidate>
                   <div className="flex flex-col gap-3 sm:flex-row">
-                    <label htmlFor="newsletter-email" className="sr-only">
+                    <label htmlFor="waitlist-email" className="sr-only">
                       Email address
                     </label>
                     <input
-                      id="newsletter-email"
+                      id="waitlist-email"
                       name="email"
                       type="email"
                       autoComplete="email"
                       inputMode="email"
-                      placeholder={newsletter.placeholder}
+                      placeholder={waitlist.placeholder}
                       value={email}
                       onChange={(event) => {
                         setEmail(event.target.value)
@@ -64,23 +76,28 @@ export function NewsletterSection() {
                       }}
                       aria-invalid={status === "error"}
                       aria-describedby={
-                        status === "error" ? "newsletter-error" : "newsletter-privacy"
+                        status === "error" ? "waitlist-error" : "waitlist-privacy"
                       }
                       className="min-w-0 flex-1 rounded-full border border-line bg-paper px-5 py-2.5 text-[0.9375rem] text-ink placeholder:text-ink-faint transition-colors focus:border-jade focus:outline-none"
                     />
-                    <Button type="submit" variant="primary" className="shrink-0">
-                      {newsletter.button}
+                    <Button
+                      type="submit"
+                      variant="primary"
+                      className="shrink-0"
+                      disabled={joinWaitlist.isPending}
+                    >
+                      {joinWaitlist.isPending ? "Joining…" : waitlist.button}
                     </Button>
                   </div>
 
                   {status === "error" ? (
-                    <p id="newsletter-error" className="text-[0.875rem] text-terracotta" role="alert">
-                      {newsletter.error}
+                    <p id="waitlist-error" className="text-[0.875rem] text-terracotta" role="alert">
+                      {waitlist.error}
                     </p>
                   ) : null}
 
-                  <p id="newsletter-privacy" className="text-[0.8125rem] text-ink-faint">
-                    {newsletter.privacy}
+                  <p id="waitlist-privacy" className="text-[0.8125rem] text-ink-faint">
+                    {waitlist.privacy}
                   </p>
                 </form>
               )}

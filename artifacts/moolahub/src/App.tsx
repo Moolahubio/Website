@@ -4,7 +4,7 @@ import { FeatureSection } from "./components/FeatureSection"
 import { Header } from "./components/Header"
 import { Hero } from "./components/Hero"
 import { HowItWorks } from "./components/HowItWorks"
-import { NewsletterSection } from "./components/NewsletterSection"
+import { WaitlistSection } from "./components/WaitlistSection"
 import { SusuSection } from "./components/SusuSection"
 import { TechSection } from "./components/TechSection"
 import { TrustSection } from "./components/TrustSection"
@@ -23,7 +23,7 @@ function App() {
         <HowItWorks />
         <TrustSection />
         <TechSection />
-        <NewsletterSection />
+        <WaitlistSection />
         <CtaFooter />
       </main>
     </>
