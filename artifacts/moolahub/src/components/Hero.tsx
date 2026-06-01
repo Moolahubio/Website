@@ -27,7 +27,7 @@ export function Hero() {
       </div>
 
       <div className="container-x relative z-10 w-full">
-        <div className="h-fit w-fit">
+        <div className="h-fit w-fit lg:max-w-[48%]">
           <Reveal delay={80} className="w-fit">
             <h1 className="w-fit font-serif text-[clamp(2.25rem,6vw,4.25rem)] leading-[1.06] font-semibold tracking-[-0.03em] text-ink">
               {hero.headline}
