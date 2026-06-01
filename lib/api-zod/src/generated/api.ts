@@ -22,7 +22,8 @@ export const HealthCheckResponse = zod.object({
  * @summary Join the waitlist
  */
 export const JoinWaitlistBody = zod.object({
-  "email": zod.string().email()
+  "email": zod.string().email(),
+  "company": zod.string().optional().describe('Honeypot field. Must be left empty by real users; bots that fill it are rejected.')
 })
 
 export const JoinWaitlistResponse = zod.object({

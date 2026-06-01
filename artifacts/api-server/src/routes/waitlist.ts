@@ -2,14 +2,24 @@ import { Router, type IRouter } from "express";
 import { JoinWaitlistBody } from "@workspace/api-zod";
 import { db, waitlistSignupsTable } from "@workspace/db";
 import { sendWaitlistThankYou } from "../lib/resend";
+import { waitlistRateLimiter } from "../middlewares/rateLimit";
 
 const router: IRouter = Router();
 
-router.post("/waitlist", async (req, res) => {
+router.post("/waitlist", waitlistRateLimiter, async (req, res) => {
   const parsed = JoinWaitlistBody.safeParse(req.body);
 
   if (!parsed.success) {
     res.status(400).json({ message: "Please enter a valid email address." });
+    return;
+  }
+
+  // Honeypot: real users never see or fill the `company` field. A non-empty
+  // value means an automated bot, so we drop the request before touching the
+  // database or sending an email, while returning a normal-looking success.
+  if (parsed.data.company && parsed.data.company.trim() !== "") {
+    req.log.warn({ ip: req.ip }, "Waitlist honeypot triggered");
+    res.json({ status: "joined" });
     return;
   }
 

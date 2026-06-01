@@ -51,6 +51,12 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/ErrorResponse"
+        "429":
+          description: Too many requests
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
 components:
   schemas:
     HealthStatus:
@@ -66,6 +72,9 @@ components:
         email:
           type: string
           format: email
+        company:
+          type: string
+          description: Honeypot field. Must be left empty by real users; bots that fill it are rejected.
       required:
         - email
     JoinWaitlistResult:

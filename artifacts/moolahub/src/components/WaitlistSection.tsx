@@ -7,6 +7,7 @@ import { SectionLabel } from "./ui/SectionLabel"
 
 export function WaitlistSection() {
   const [email, setEmail] = useState("")
+  const [company, setCompany] = useState("")
   const [status, setStatus] = useState<"idle" | "success" | "error">("idle")
   const joinWaitlist = useJoinWaitlist()
 
@@ -20,7 +21,7 @@ export function WaitlistSection() {
     }
 
     joinWaitlist.mutate(
-      { data: { email: trimmed } },
+      { data: { email: trimmed, company } },
       {
         onSuccess: () => {
           setStatus("success")
@@ -58,6 +59,27 @@ export function WaitlistSection() {
                 </p>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-3" noValidate>
+                  <div
+                    aria-hidden="true"
+                    style={{
+                      position: "absolute",
+                      left: "-9999px",
+                      width: "1px",
+                      height: "1px",
+                      overflow: "hidden",
+                    }}
+                  >
+                    <label htmlFor="waitlist-company">Company (leave blank)</label>
+                    <input
+                      id="waitlist-company"
+                      name="company"
+                      type="text"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={company}
+                      onChange={(event) => setCompany(event.target.value)}
+                    />
+                  </div>
                   <div className="flex flex-col gap-3 sm:flex-row">
                     <label htmlFor="waitlist-email" className="sr-only">
                       Email address

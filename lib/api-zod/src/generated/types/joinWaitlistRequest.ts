@@ -8,4 +8,6 @@
 
 export interface JoinWaitlistRequest {
   email: string;
+  /** Honeypot field. Must be left empty by real users; bots that fill it are rejected. */
+  company?: string;
 }
