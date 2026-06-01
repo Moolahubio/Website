@@ -11,5 +11,4 @@ export type JoinWaitlistResultStatus = typeof JoinWaitlistResultStatus[keyof typ
 
 export const JoinWaitlistResultStatus = {
   joined: 'joined',
-  already_joined: 'already_joined',
 } as const;

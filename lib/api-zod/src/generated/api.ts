@@ -27,7 +27,7 @@ export const JoinWaitlistBody = zod.object({
 })
 
 export const JoinWaitlistResponse = zod.object({
-  "status": zod.enum(['joined', 'already_joined'])
+  "status": zod.enum(['joined'])
 })
 
 

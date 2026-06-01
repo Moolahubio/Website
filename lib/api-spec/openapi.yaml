@@ -82,7 +82,7 @@ components:
       properties:
         status:
           type: string
-          enum: [joined, already_joined]
+          enum: [joined]
       required:
         - status
     ErrorResponse:

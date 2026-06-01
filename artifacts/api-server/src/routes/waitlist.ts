@@ -41,7 +41,10 @@ router.post("/waitlist", waitlistRateLimiter, async (req, res) => {
     }
   }
 
-  res.json({ status: isNewSignup ? "joined" : "already_joined" });
+  // Always return the same response regardless of whether the email was already
+  // present. Returning a distinct "already_joined" status would let anyone
+  // enumerate which addresses are on the waitlist — a confidentiality issue.
+  res.json({ status: "joined" });
 });
 
 export default router;
