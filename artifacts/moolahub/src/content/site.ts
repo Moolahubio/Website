@@ -210,7 +210,7 @@ export const footer = {
   columns: [
     {
       heading: "Product",
-      items: ["Personal savings", "Susu Box", "Goal tracking", "Security"],
+      items: ["Personal savings", "Susu Box", "Goal tracking", "Yield"],
     },
     {
       heading: "Company",
