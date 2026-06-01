@@ -218,7 +218,7 @@ export const footer = {
     },
     {
       heading: "Resources",
-      items: ["Docs", "Help center", "Contact"],
+      items: ["Docs", "Contact"],
     },
   ] as const,
   itemHrefs: {
